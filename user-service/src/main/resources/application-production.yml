@@ -15,14 +15,10 @@ spring:
       - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
 
   jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: false
-    properties:
-      hibernate:
-        # Hibernate 6.4+ auto-detects dialect — no need to set explicitly
-        temp:
-          use_jdbc_metadata_defaults: false
     # Faster startup: skip schema validation against DB metadata
     open-in-view: false
 
