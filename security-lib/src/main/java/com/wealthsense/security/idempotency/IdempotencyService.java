@@ -2,6 +2,7 @@ package com.wealthsense.security.idempotency;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -21,6 +22,7 @@ public class IdempotencyService {
     private final ObjectMapper objectMapper;
     private final Duration ttl;
 
+    @Autowired
     public IdempotencyService(
             RedisTemplate<String, String> redisTemplate,
             ObjectMapper objectMapper,

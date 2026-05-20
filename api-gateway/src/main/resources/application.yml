@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -31,9 +31,9 @@ gateway:
     ttl-hours: ${IDEMPOTENCY_TTL_HOURS:24}
 
 encryption:
-  key: ${ENCRYPTION_KEY}
+  key: ${ENCRYPTION_KEY:RGVmYXVsdERldkVuY3J5cHRpb25LZXkzMkJ5dGVzISE=}
 webhook:
-  secret: ${WEBHOOK_SECRET}
+  secret: ${WEBHOOK_SECRET:default-dev-webhook-secret-change-in-prod}
 
 resilience4j:
   circuitbreaker:

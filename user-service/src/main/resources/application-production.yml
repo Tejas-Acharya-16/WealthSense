@@ -1,19 +1,49 @@
-# Production profile — user-service
+# ─────────────────────────────────────────────────────────────
+# Production profile — user-service  (Render free-tier safe)
+# ─────────────────────────────────────────────────────────────
+
+server:
+  port: ${PORT:8081}
+
 spring:
+  main:
+    lazy-initialization: true           # fast cold-start on 512 MB RAM
+
+  # ── Disable Kafka auto-config (no Kafka on free Render) ──
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: false
+    properties:
+      hibernate:
+        # Hibernate 6.4+ auto-detects dialect — no need to set explicitly
+        temp:
+          use_jdbc_metadata_defaults: false
+    # Faster startup: skip schema validation against DB metadata
+    open-in-view: false
+
   data:
     redis:
       ssl:
         enabled: true
+      timeout: 5s
+      # Lettuce is lazy by default — won't crash if Redis is unreachable
 
+# ── Logging: quiet in production ──
 logging:
   level:
     com.wealthsense: INFO
     org.springframework: WARN
+    org.hibernate: WARN
+    io.lettuce.core: WARN
+    org.apache.kafka: OFF              # silence Kafka client logs entirely
+    zipkin2.reporter: OFF              # silence Zipkin reporter logs
 
+# ── Actuator & Health ──
 management:
   endpoints:
     web:
@@ -21,5 +51,29 @@ management:
         include: health,info,metrics,prometheus
   endpoint:
     health:
+      show-details: never              # don't leak internals in production
       probes:
         enabled: true
+
+  # Disable health checks for services not available on Render free tier
+  health:
+    redis:
+      enabled: false
+    kafka:
+      enabled: false
+    circuitbreakers:
+      enabled: false
+
+  # ── Disable tracing & Zipkin (no Zipkin on Render) ──
+  tracing:
+    sampling:
+      probability: 0.0                 # don't create spans at all
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans   # irrelevant when sampling=0
+
+# ── Disable fraud-service health indicator (unreachable on Render) ──
+wealthsense:
+  health:
+    fraud-service:
+      enabled: false

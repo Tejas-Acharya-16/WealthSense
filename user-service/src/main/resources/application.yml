@@ -21,7 +21,6 @@ spring:
     show-sql: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
   data:
     redis:
@@ -42,9 +41,12 @@ jwt:
   refresh-expiration: 604800000
 
 encryption:
-  key: ${ENCRYPTION_KEY}
+  key: ${ENCRYPTION_KEY:RGVmYXVsdERldkVuY3J5cHRpb25LZXkzMkJ5dGVzISE=}
 webhook:
-  secret: ${WEBHOOK_SECRET}
+  secret: ${WEBHOOK_SECRET:default-dev-webhook-secret-change-in-prod}
+
+cors:
+  allowed-origins: ${FRONTEND_URL:http://localhost:3000}
 
 management:
   tracing:

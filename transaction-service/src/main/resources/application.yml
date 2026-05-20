@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
   application:
@@ -42,9 +42,9 @@ transaction:
     batch-size: ${OUTBOX_BATCH_SIZE:100}
 
 encryption:
-  key: ${ENCRYPTION_KEY}
+  key: ${ENCRYPTION_KEY:RGVmYXVsdERldkVuY3J5cHRpb25LZXkzMkJ5dGVzISE=}
 webhook:
-  secret: ${WEBHOOK_SECRET}
+  secret: ${WEBHOOK_SECRET:default-dev-webhook-secret-change-in-prod}
 
 management:
   tracing:

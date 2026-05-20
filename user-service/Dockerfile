@@ -29,5 +29,9 @@ RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 COPY --from=builder /app/user-service/target/*.jar app.jar
 RUN chown appuser:appgroup app.jar
 USER appuser
-EXPOSE 8081
-ENTRYPOINT ["java","-XX:+UseContainerSupport","-Xmx256m","-Xms256m","-XX:MaxMetaspaceSize=128m","-Xss512k","-jar","app.jar"]
+EXPOSE 8081 10000
+ENTRYPOINT ["java", \
+  "-XX:+UseContainerSupport", \
+  "-XX:MaxRAMPercentage=75.0", \
+  "-Djava.security.egd=file:/dev/./urandom", \
+  "-jar", "app.jar"]

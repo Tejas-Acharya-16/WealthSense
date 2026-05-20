@@ -21,7 +21,7 @@ COPY --from=build /app/api-gateway/target/*.jar app.jar
 RUN chown wealthsense:wealthsense app.jar
 
 USER wealthsense
-EXPOSE 8080
+EXPOSE 8080 10000
 
 ENTRYPOINT ["java", \
   "-XX:+UseContainerSupport", \
