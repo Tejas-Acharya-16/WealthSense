@@ -81,3 +81,8 @@ docker-compose.override.yml
 # ──────────────────────────────────────────────────
 hs_err_pid*
 replay_pid*
+
+# Frontend
+node_modules/
+dist/
+
