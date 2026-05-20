@@ -25,10 +25,10 @@ import java.util.UUID;
 @ConditionalOnBean(AuditService.class)
 public class SecurityAuditAspect {
 
-    private final AuditService auditService;
+    private final org.springframework.beans.factory.ObjectProvider<AuditService> auditServiceProvider;
 
-    public SecurityAuditAspect(AuditService auditService) {
-        this.auditService = auditService;
+    public SecurityAuditAspect(org.springframework.beans.factory.ObjectProvider<AuditService> auditServiceProvider) {
+        this.auditServiceProvider = auditServiceProvider;
     }
 
     @Around("@annotation(auditable)")
@@ -71,7 +71,10 @@ public class SecurityAuditAspect {
             auditLog.setDurationMs(durationMs);
 
             // Never persist sensitive request/response payloads — metadata only.
-            auditService.save(auditLog);
+            AuditService auditService = auditServiceProvider.getIfAvailable();
+            if (auditService != null) {
+                auditService.save(auditLog);
+            }
         }
     }
 

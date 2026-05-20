@@ -103,6 +103,7 @@ public class IdempotencyService {
             String valueJson = objectMapper.writeValueAsString(stored);
             redisTemplate.opsForValue().set(redisKey, valueJson, ttl);
         } catch (Exception e) {
+            e.printStackTrace();
             // Do not fail the business operation if caching fails.
         }
 

@@ -36,7 +36,9 @@ class SecurityAuditAspectTest {
 
     @BeforeEach
     void setUp() {
-        this.aspect = new SecurityAuditAspect(auditService);
+        org.springframework.beans.factory.ObjectProvider<AuditService> provider = mock(org.springframework.beans.factory.ObjectProvider.class);
+        when(provider.getIfAvailable()).thenReturn(auditService);
+        this.aspect = new SecurityAuditAspect(provider);
     }
 
     @AfterEach
