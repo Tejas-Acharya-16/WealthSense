@@ -3,7 +3,6 @@
 
 > "Not a tracker. A financial decision engine."
 
-[![CI](https://github.com/tejas-acharya/wealthsense/actions/workflows/ci.yml/badge.svg)](https://github.com/tejas-acharya/wealthsense/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage-80%25-green)]()
 [![Java](https://img.shields.io/badge/Java-21-orange)]()
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.5-green)]()
@@ -15,13 +14,7 @@
 
 WealthSense is not an expense tracker. It is a **real-time financial decision engine** — every rupee movement triggers intelligent decisions automatically in under 200ms.
 
-## Live demo (placeholders)
-
-These URLs are placeholders until your deployment is wired up:
-
-- **Frontend:** https://wealthsense.vercel.app  
-- **API (gateway):** https://wealthsense-api.onrender.com  
-- **Swagger (example):** https://wealthsense-api.onrender.com/swagger-ui.html  
+## Running it
 
 Locally: API Gateway at `http://localhost:8080`; per-service Swagger on each service port (see below).
 
@@ -182,8 +175,8 @@ wealthsense/
 
 ```bash
 # Clone repo
-git clone https://github.com/tejas-acharya/wealthsense.git
-cd wealthsense
+git clone https://github.com/Tejas-Acharya-16/WealthSense.git
+cd WealthSense
 
 # Environment
 cp .env.example .env
